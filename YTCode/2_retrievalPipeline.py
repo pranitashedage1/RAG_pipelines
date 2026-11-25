@@ -1,3 +1,4 @@
+from langchain_chroma import Chroma
 from langchain_openai import OpenAIEmbeddings
 from dotenv import load_dotenv
 
@@ -9,11 +10,11 @@ embedding_model = OpenAIEmbeddings(model="text-embedding-3-small")
 
 db = Chroma(
     persist_directory = 'db/chroma_db',
-    embedding_model = embedding_model,
+    embedding_function = embedding_model,
     collection_metadata = {"hnsw:space":"cosine"}
 )
 
-query = "When google was founded?"
+query = "Which island space x uses to launch the rockets?"
 
 
 # here k = 3 means it is going to regreive top 3 chucks with the highest similarity scores to ther user's query.
@@ -36,6 +37,5 @@ print("User Story: {query}")
 print("------Conext--------")
 
 for i, doc in enumerate(relevant_docs, 1):
-    print(f"Document {i} : \n{doc.page_contnet}\n")
-
+    print(f"Document {i} : \n{doc.page_content}\n")
 

@@ -1,2 +1,3 @@
 RagPipelinesVenv/
-RagPipelineVenv312/
+db/chroma_db/
+RagPipelinesVenv312/

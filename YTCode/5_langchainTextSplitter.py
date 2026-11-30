@@ -29,30 +29,30 @@ This is one very long paragraph that definitely exceeds our 100 character limit 
 #     chunk_overlap = 0
 # )
 
-# splitter 3 - Chunk size is 10 and no overlap
-splitter = CharacterTextSplitter(
-    separator="\n\n",
-    chunk_size = 10, 
-    chunk_overlap = 0
-)
-
-chunks = splitter.split_text(teslaText)
-for i, chunk in enumerate(chunks):
-    print(f"chunk: {i} and chunkSize: {len(chunk)} chars")
-    print("ChunkText = ", chunk)
-    print("=" * 50)
-
-
-# # Example 2
-# recursiveSplitter = RecursiveCharacterTextSplitter(
-#     separators=["\n\n", "\n", ". ", " ", ""],
-#     chunk_size = 100,
-#     # chunk_overlap = 0 # this needs to be less than the chunk size. Due to this commented line will fail as by default it is 200 which is greater
-#     # than the chunk_size which is 100 in this case.
+# # splitter 3 - Chunk size is 10 and no overlap
+# splitter = CharacterTextSplitter(
+#     separator="\n\n",
+#     chunk_size = 10, 
+#     chunk_overlap = 0
 # )
 
-# chunks = recursiveSplitter.split_text(teslaText)
+# chunks = splitter.split_text(teslaText)
 # for i, chunk in enumerate(chunks):
 #     print(f"chunk: {i} and chunkSize: {len(chunk)} chars")
 #     print("ChunkText = ", chunk)
 #     print("=" * 50)
+
+
+# Example 2
+recursiveSplitter = RecursiveCharacterTextSplitter(
+    separators=["\n\n", "\n", ". ", " ", ""],
+    chunk_size = 100,
+    chunk_overlap = 0 # this needs to be less than the chunk size. Due to this commented line will fail as by default it is 200 which is greater
+    # than the chunk_size which is 100 in this case.
+)
+
+chunks = recursiveSplitter.split_text(teslaText)
+for i, chunk in enumerate(chunks):
+    print(f"chunk: {i} and chunkSize: {len(chunk)} chars")
+    print("ChunkText = ", chunk)
+    print("=" * 50)
